@@ -16,29 +16,26 @@ public partial class MainWindow : Window
             EditProductsWindow.Show();
             Close();
         };
-     
+     LoadData();
         
-        LoadData();
     }
-
-   private void LoadData()
+    private void LoadData()
     {
-        string connString = "Host = localhost; port =5432; username=postgres; database=shoess; password=12345 ";
+        string connString = "Host=localhost; Port=5432; Username=postgres; Database=shoess; Password=12345";
 
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
 
         string sql = @"
         select 
-            p.article as Артикул ,
-            pn.title as Товар,
-            p.price as Цена,
-            p.discount as Скидка,
-            p.stock_quantity as Остаток,
-            p.description as Описание
-            from products p
-            left join product_names pn on p.product_name_id = pn.id
-            ";
+        p.article as Артикул,
+        pn.title as Товар,
+        p.price as Цена,
+        p.discount as Скидка,
+        p.stock_quantity as Остаток,
+        p.description as Описание
+        from products p
+        left join product_names pn on p.product_name_id = pn.id";
 
         var products = conn.Query<Product>(sql);
         var grid = this.FindControl<DataGrid>("ProductsGrid");

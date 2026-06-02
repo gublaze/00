@@ -17,62 +17,59 @@ public partial class EditProductsWindow : Window
         LoadData();
     }
     private ObservableCollection<Product> _products = new();
-    string connString = "Host=localhost;Port=5432;Username=postgres;Database=shoess;password=12345";
-
-    
-
+            string connString = "Host=localhost; Port=5432; Username=postgres; Database=shoess; Password=12345";
 
     private void LoadData()
     {
+
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
 
         string sql = @"
-            SELECT 
-                p.article as Артикул,
-                pn.title as Товар,
-                p.price as Цена,
-                p.discount as Скидка,
-                p.stock_quantity as Остаток,
-                p.description as Описание
-            FROM products p
-            LEFT JOIN product_names pn ON p.product_name_id = pn.id";
+        select 
+        p.article as Артикул,
+        pn.title as Товар,
+        p.price as Цена,
+        p.discount as Скидка,
+        p.stock_quantity as Остаток,
+        p.description as Описание
+        from products p
+        left join product_names pn on p.product_name_id = pn.id";
 
         var products = conn.Query<Product>(sql);
-        
-        
         var grid = this.FindControl<DataGrid>("ProductsGrid");
         grid.ItemsSource = _products;
-        
-        foreach (var product in products)
-            _products.Add(product);
-        
+
+        foreach(var product in products)
+        _products.Add(product);
     }
 
     private void SaveChanges_Click(object sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
-        
-        foreach (var product in _products)
+
+        foreach(var product in _products)
+
         {
             string updateSql = @"
-                UPDATE products 
-                SET price = @Price,
-                    discount = @Discount,
-                    stock_quantity = @StockQuantity,
-                    description = @Description
-                WHERE article = @Article";
-            
-            conn.Execute(updateSql, new
-            {
-                Price = product.Цена,
-                Discount = product.Скидка,
-                StockQuantity = product.Остаток,
-                Description = product.Описание,
-                Article = product.Артикул
-            });
+        update products
+        set price = @Price,
+        discount = @Discount,
+        stock_quantity = @StockQuantity,
+        description = @Description
+        where article = @Article";
+
+        conn.Execute(updateSql, new
+        {
+            Price = product.Цена,
+            discount = product.Скидка,
+            StockQuantity = product.Остаток,
+            Description = product.Описание,
+            Article = product.Артикул
+        });
         }
+        
     }
 }
 
