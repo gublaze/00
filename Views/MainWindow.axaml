@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ass.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="ass.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="ass">
+    
+   
+        <StackPanel Height="350" Width="600">
+        <TextBlock Text="Просмотр товаров"
+                   Grid.Row="0"
+                   HorizontalAlignment="Center"
+                   FontWeight="Bold"
+                   FontSize="25"
+                   Margin="10,0,10,10"/>
+                   <Button Name="EditButton" Content = "Редактировать"/>
+        
+       <DataGrid Name="ProductsGrid"
+                  AutoGenerateColumns="True"
+                  MaxHeight="350"
+                  GridLinesVisibility="All"
+                  BorderBrush="Gray"/>
+                  </StackPanel>
+</Window>
